@@ -40,7 +40,10 @@ export const CreateEmail = ({ nextStep, setUser }: SignUpEmailStepType) => {
   return (
     <div className="h-screen w-screen bg-white flex items-center justify-center gap-12">
       <div className="flex flex-col gap-6 w-[416px]">
-        <ChevronLeft className="bg-white rounded-[6px] hover:cursor-pointer" />
+        <ChevronLeft
+          className="bg-white rounded-[6px] hover:cursor-pointer"
+          onClick={() => router.push("log-in")}
+        />
 
         <h1 className="text-[24px] font-semibold text-black">
           Create your account
@@ -74,7 +77,10 @@ export const CreateEmail = ({ nextStep, setUser }: SignUpEmailStepType) => {
           </p>
         </div>
       </div>
-      <img src="./deliverM.png" className="w-[860px] h-[900px]" />
+      <img
+        src="./deliverM.png"
+        className="hidden md:block w-[860px] h-[900px]"
+      />
     </div>
   );
 };

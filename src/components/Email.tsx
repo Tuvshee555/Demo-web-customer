@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,29 +20,28 @@ export const Email = () => {
   useEffect(() => {
     const email = localStorage.getItem("email");
     setUserEmail(email);
-    console.log("email", email);
   }, []);
 
-  const handleClick = () => {
+  const handleSignOut = () => {
     localStorage.removeItem("token");
-    router.push(`/log-in`);
+    router.push("/log-in");
   };
 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <div className="border rounded-full h-full items-center w-[44px] flex justify-center bg-[white]">
+        <div className="border rounded-full h-full w-[44px] flex items-center justify-center bg-white cursor-pointer">
           <User />
         </div>
       </DialogTrigger>
 
-      <DialogContent className="w-[250px] p-4 h-[150px]">
+      <DialogContent className="w-[250px] p-4 h-[150px] flex flex-col justify-between">
         <DialogHeader>
-          <DialogTitle>{userEmail}</DialogTitle>
+          <DialogTitle className="truncate">{userEmail}</DialogTitle>
         </DialogHeader>
 
         <DialogFooter>
-          <Button onClick={handleClick} type="submit">
+          <Button onClick={handleSignOut} type="button">
             Sign out
           </Button>
         </DialogFooter>

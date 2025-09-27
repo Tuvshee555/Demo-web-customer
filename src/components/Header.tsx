@@ -9,23 +9,27 @@ import { AddLocation } from "./AddLocation";
 
 export const Header = () => {
   return (
-    <>
-      <div className="w-screen h-[68px] py-[12px] px-[88px] flex justify-between">
-        <Link href={""} className="flex  items-center">
-          <img src="/order.png" className="w-[36px] h-[30px]" />
-          <div className="ml-2">
-            <div className="text-[18px] font-semibold">NomNom</div>
-            <div className="text-[12px] font-medium text-[#71717a]">
-              Swift delivery
-            </div>
-          </div>
-        </Link>
-        <div className="flex gap-[8px]">
-          <AddLocation />
-          <SheetRight />
-          <Email />
+    <header className="w-full h-[68px] py-2 px-4 md:px-10 flex items-center justify-between bg-[#404040]">
+      {/* Logo */}
+      <Link href="/" className="flex items-center">
+        <img
+          src="/order.png"
+          className="w-[28px] h-[24px] md:w-[32px] md:h-[28px] object-contain"
+        />
+        <div className="ml-2 leading-tight">
+          <h1 className="text-[16px] md:text-[18px] font-semibold">NomNom</h1>
+          <p className="text-[11px] md:text-[12px] font-medium text-[#71717a]">
+            Swift delivery
+          </p>
         </div>
+      </Link>
+
+      {/* Right side */}
+      <div className="flex gap-2 sm:gap-4 items-center">
+        <AddLocation />
+        <SheetRight />
+        <Email />
       </div>
-    </>
+    </header>
   );
 };

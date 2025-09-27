@@ -119,7 +119,10 @@ export default function LogIn() {
         </div>
       </div>
 
-      <img src="./deliverM.png" className="w-[860px] h-[900px]" />
+      <img
+        src="./deliverM.png"
+        className="hidden md:block w-[860px] h-[900px]"
+      />
     </div>
   );
 }

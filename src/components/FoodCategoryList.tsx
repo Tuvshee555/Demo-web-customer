@@ -1,3 +1,5 @@
+"use client";
+
 import { useCategory } from "@/app/provider/CategoryProvider";
 import { FoodCard } from "./FoodCard";
 import { useFood } from "@/app/provider/FoodDataProvider";
@@ -7,18 +9,18 @@ export const FoodCategoryList = () => {
   const { foodData } = useFood();
 
   return (
-    <div className="w-full flex flex-col gap-[24px] mt-[20px]">
-      <div className="flex flex-col gap-4 bg-[#404040] rounded-md p-5">
+    <section className="w-full flex flex-col gap-6 mt-6">
+      <div className="flex flex-col gap-8 bg-[#404040] rounded-md p-4 md:p-6">
         {category.map((cat) => {
           const filteredFood = foodData.filter(
             (dish) => dish.category === cat._id
           );
 
           return (
-            <div key={cat._id}>
-              <h2 className="text-2xl font-semibold text-white">
+            <div key={cat._id} className="flex flex-col gap-3">
+              <h2 className="text-xl md:text-2xl font-semibold text-white">
                 {cat.categoryName}{" "}
-                <span className="text-gray-500">({filteredFood.length})</span>
+                <span className="text-gray-400">({filteredFood.length})</span>
               </h2>
 
               {filteredFood.length > 0 ? (
@@ -36,6 +38,6 @@ export const FoodCategoryList = () => {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };

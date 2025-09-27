@@ -1,3 +1,5 @@
+"use client";
+
 import { ShoppingCart } from "lucide-react";
 import {
   Sheet,
@@ -16,36 +18,38 @@ export const SheetRight = () => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <div className="border rounded-full h-full items-center w-[44px] flex justify-center bg-[white] hover:cursor-pointer">
-          {/* No need to call SheetRight() here */}
+        <div className="border rounded-full h-full w-[44px] flex items-center justify-center bg-white cursor-pointer">
           <ShoppingCart />
         </div>
       </SheetTrigger>
-      <SheetContent className="sm:max-w-[538px] p-[32px] bg-[#404040] flex flex-col gap-6">
+
+      <SheetContent className="sm:max-w-[538px] p-6 bg-[#404040] flex flex-col gap-6">
         <SheetHeader>
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-center">
             <SheetTitle>
               <ShoppingCart />
             </SheetTitle>
             <SheetTitle>Order detail</SheetTitle>
           </div>
         </SheetHeader>
+
+        {/* Toggle buttons */}
         <div className="h-[44px] w-full bg-white p-1 gap-2 rounded-full flex">
           <div
-            className={`w-full h-full rounded-full flex items-center justify-center ${
+            className={`w-full h-full rounded-full flex items-center justify-center cursor-pointer ${
               page === 1
                 ? "text-white bg-red-500"
-                : "text-black border-[1px] border-[black]"
+                : "text-black border border-black"
             }`}
             onClick={() => setPage(1)}
           >
-            Card
+            Cart
           </div>
           <div
-            className={`w-full h-full rounded-full flex items-center justify-center ${
+            className={`w-full h-full rounded-full flex items-center justify-center cursor-pointer ${
               page === 2
                 ? "text-white bg-red-500"
-                : "text-black border-[1px] border-[black]"
+                : "text-black border border-black"
             }`}
             onClick={() => setPage(2)}
           >
